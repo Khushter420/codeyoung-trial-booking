@@ -1,0 +1,24 @@
+{
+  "name": "codeyoung-trial-booking",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=22 <25" },
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "lint": "npm run lint -w apps/api && npm run lint -w apps/web",
+    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
+    "test:unit": "npm run test:unit -w apps/api",
+    "test:integration": "npm run test:integration -w apps/api",
+    "test:frontend": "npm run test:frontend -w apps/web",
+    "test:e2e": "npm run test:e2e -w apps/web",
+    "test:coverage": "npm run test:coverage -w apps/api",
+    "test:load": "k6 run tests/load/availability-and-booking.js",
+    "test:all": "npm run test:unit && npm run test:integration && npm run test:frontend && npm run build",
+    "seed": "npm run seed -w apps/api"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.1"
+  }
+}

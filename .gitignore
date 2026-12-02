@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+data/local-db.json
+*.tmp
+playwright-report/
+test-results/
+coverage/
+
+.DS_Store
